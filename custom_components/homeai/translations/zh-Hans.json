@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "配置 HomeAI Vision",
+        "description": "填写 Frigate、MQTT 意图和场景路由配置。",
+        "data": {
+          "frigate_url": "Frigate 地址",
+          "frigate_event_topic": "Frigate 事件主题",
+          "entry_zone": "入户区域名称",
+          "intent_topic_prefix": "HomeAI 意图主题前缀",
+          "presence_topic": "在家状态发布主题",
+          "vision_topic_prefix": "视觉事件主题前缀",
+          "vision_home_empty_timeout_sec": "视觉无人超时秒数",
+          "vision_no_person_triggers_leave": "摄像头无人事件是否触发离家",
+          "vision_require_known_person": "回家是否要求已知人员",
+          "notify_service": "手机通知服务",
+          "homecoming_scene": "回家场景实体",
+          "leaving_scene": "离家场景实体",
+          "watch_tv_scene": "看电视场景实体",
+          "sleep_scene": "睡眠场景实体",
+          "lights_area_id": "灯光区域 ID",
+          "covers_area_id": "窗帘区域 ID",
+          "face_threshold": "人脸识别阈值",
+          "ai_provider": "AI 提供方",
+          "ai_base_url": "AI 基础地址",
+          "ai_api_key": "AI API Key",
+          "ai_model": "AI 模型",
+          "ai_timeout_sec": "AI 超时秒数",
+          "ai_fallback_provider": "AI 备用提供方"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "HomeAI Vision 已经配置过。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HomeAI Vision 选项",
+        "description": "在保留集成的前提下调整行为。",
+        "data": {
+          "vision_no_person_triggers_leave": "开启后，USB 摄像头 no_person 会触发离家（home_empty）。默认关闭：离家请用语音/按钮/地理围栏，避免误判。",
+          "ai_provider": "AI 提供方",
+          "ai_base_url": "OpenAI-compatible 基础地址，例如 http://192.168.1.100:11434/v1",
+          "ai_api_key": "AI API Key，本地模型可留空",
+          "ai_model": "AI 模型名称",
+          "ai_timeout_sec": "AI 请求超时秒数",
+          "ai_fallback_provider": "规则建议前尝试的备用 AI 提供方"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "domain": "homeai",
+  "name": "HomeAI",
+  "version": "1.7.0",
+  "integration_type": "hub",
+  "dependencies": ["mqtt", "conversation"],
+  "requirements": [],
+  "iot_class": "local_push",
+  "config_flow": true,
+  "single_config_entry": true,
+  "documentation": "https://github.com/wangyuanjie035-creator/homeai-integration",
+  "issue_tracker": "https://github.com/wangyuanjie035-creator/homeai-integration/issues",
+  "codeowners": ["@wangyuanjie035-creator"]
+}

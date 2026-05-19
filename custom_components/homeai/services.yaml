@@ -1,0 +1,142 @@
+identify:
+  name: 识别人员
+  description: 从摄像头抓取快照并尝试进行本地人脸识别。
+  fields:
+    entry_id:
+      name: 配置项 ID
+      description: 可选，存在多个 HomeAI 配置项时指定使用哪一个。
+      example: 01JQ9QWQ5M2ACME7X123456789
+    camera_entity:
+      name: 摄像头实体
+      description: 要抓取快照的摄像头 entity_id。
+      example: camera.doorbell
+
+set_home:
+  name: 设置在家状态
+  description: 手动设置成员在家或离家状态，便于调试自动化。
+  fields:
+    entry_id:
+      name: 配置项 ID
+      description: 可选，存在多个 HomeAI 配置项时指定使用哪一个。
+      example: 01JQ9QWQ5M2ACME7X123456789
+    person:
+      name: 人员名称
+      description: 要更新状态的成员名。
+      example: 张三
+    state:
+      name: 状态
+      description: "home 表示到家，其他值表示离家。"
+      example: home
+
+draft_scene:
+  name: 创建场景草案
+  description: 创建或更新一个待确认的 HomeAI 场景草案。
+  fields:
+    entry_id:
+      name: 配置项 ID
+      description: 可选，存在多个 HomeAI 配置项时指定使用哪一个。
+      example: 01JQ9QWQ5M2ACME7X123456789
+    scene_name:
+      name: 场景名称
+      description: 建议使用主人能直接说出的名称。
+      example: 晚间放松模式
+    summary:
+      name: 草案摘要
+      description: 对草案内容的简要说明。
+      example: 客厅灯调到 35%，关闭窗帘
+    operations:
+      name: 操作列表
+      description: 结构化操作数组，支持 area_id 或 entity_id。
+      example:
+        - domain: light
+          service: turn_on
+          target:
+            area_id: living_room
+          data:
+            brightness_pct: 35
+
+apply_scene_draft:
+  name: 应用场景草案
+  description: 将待确认草案落地为动态场景并立即应用。
+  fields:
+    entry_id:
+      name: 配置项 ID
+      description: 可选，存在多个 HomeAI 配置项时指定使用哪一个。
+      example: 01JQ9QWQ5M2ACME7X123456789
+    proposal_id:
+      name: 草案 ID
+      description: 可选，不填时默认应用当前待确认草案。
+      example: 7f0d4ca1d9d64fe5a1f949f8a0f48e4a
+
+cancel_scene_draft:
+  name: 取消场景草案
+  description: 清除当前待确认草案。
+  fields:
+    entry_id:
+      name: 配置项 ID
+      description: 可选，存在多个 HomeAI 配置项时指定使用哪一个。
+      example: 01JQ9QWQ5M2ACME7X123456789
+    proposal_id:
+      name: 草案 ID
+      description: 可选，不填时默认取消当前待确认草案。
+      example: 7f0d4ca1d9d64fe5a1f949f8a0f48e4a
+
+suggest_scene:
+  name: 生成场景建议
+  description: 根据当前时段、在家状态和设备状态生成待确认建议。
+  fields:
+    entry_id:
+      name: 配置项 ID
+      description: 可选，存在多个 HomeAI 配置项时指定使用哪一个。
+      example: 01JQ9QWQ5M2ACME7X123456789
+    hint:
+      name: 建议提示
+      description: 可选，给建议器一点上下文，例如“偏向放松”。
+      example: 偏向放松
+
+refine_scene_draft:
+  name: 对话式修改场景草案
+  description: 在已有待确认草案上，根据自然语言说明让 AI 重写完整操作列表（需启用 AI）。
+  fields:
+    entry_id:
+      name: 配置项 ID
+      description: 可选，存在多个 HomeAI 配置项时指定使用哪一个。
+      example: 01JQ9QWQ5M2ACME7X123456789
+    instruction:
+      name: 修改说明
+      description: 用一句话告诉 AI 要如何改草案，例如「灯光再暗一点」「不要动窗帘」。
+      example: 把客厅灯亮度再降低一些，不要关窗帘
+    hint:
+      name: 附加上下文
+      description: 可选，与 instruction 相同语义；若只填 hint 也会当作修改说明使用。
+
+list_scenes:
+  name: 列出可用场景
+  description: 刷新并发布 HomeAI 当前可用场景目录。
+  fields:
+    entry_id:
+      name: 配置项 ID
+      description: 可选，存在多个 HomeAI 配置项时指定使用哪一个。
+      example: 01JQ9QWQ5M2ACME7X123456789
+
+get_agent_context:
+  name: 获取 Agent 上下文
+  description: 刷新并发布 Agent 可用的当前环境上下文摘要。
+  fields:
+    entry_id:
+      name: 配置项 ID
+      description: 可选，存在多个 HomeAI 配置项时指定使用哪一个。
+      example: 01JQ9QWQ5M2ACME7X123456789
+
+delete_scene:
+  name: 删除 HomeAI 场景
+  description: 按名称删除由 HomeAI 创建的动态场景（scene.delete）。
+  fields:
+    entry_id:
+      name: 配置项 ID
+      description: 可选，存在多个 HomeAI 配置项时指定使用哪一个。
+      example: 01JQ9QWQ5M2ACME7X123456789
+    scene_name:
+      name: 场景名称
+      description: 场景的友好名称或 scene 实体 ID。
+      example: 观影场景

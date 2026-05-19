@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up HomeAI Vision",
+        "description": "Configure Frigate, MQTT intent topics, and scene routing.",
+        "data": {
+          "frigate_url": "Frigate URL",
+          "frigate_event_topic": "Frigate event topic",
+          "entry_zone": "Entry zone name",
+          "intent_topic_prefix": "HomeAI intent topic prefix",
+          "presence_topic": "Presence publish topic",
+          "vision_topic_prefix": "Vision topic prefix",
+          "vision_home_empty_timeout_sec": "Vision no-person timeout (sec)",
+          "vision_no_person_triggers_leave": "Camera no-person triggers leave (home_empty)",
+          "vision_require_known_person": "Require known person for arrival",
+          "notify_service": "Notification service",
+          "homecoming_scene": "Homecoming scene entity",
+          "leaving_scene": "Leaving scene entity",
+          "watch_tv_scene": "Watch TV scene entity",
+          "sleep_scene": "Sleep scene entity",
+          "lights_area_id": "Lights area ID",
+          "covers_area_id": "Covers area ID",
+          "face_threshold": "Face recognition threshold",
+          "ai_provider": "AI provider",
+          "ai_base_url": "AI base URL",
+          "ai_api_key": "AI API key",
+          "ai_model": "AI model",
+          "ai_timeout_sec": "AI timeout (sec)",
+          "ai_fallback_provider": "AI fallback provider"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "HomeAI Vision is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HomeAI Vision options",
+        "description": "Change behavior without removing the integration.",
+        "data": {
+          "vision_no_person_triggers_leave": "When enabled, USB camera no_person MQTT events trigger leave (home_empty). Default off: use voice, button, or geofence instead.",
+          "ai_provider": "AI provider",
+          "ai_base_url": "OpenAI-compatible base URL, e.g. http://192.168.1.100:11434/v1",
+          "ai_api_key": "AI API key, optional for local providers",
+          "ai_model": "AI model name",
+          "ai_timeout_sec": "AI request timeout (sec)",
+          "ai_fallback_provider": "Fallback AI provider before using built-in rules"
+        }
+      }
+    }
+  }
+}
